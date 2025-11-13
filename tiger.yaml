@@ -82,8 +82,8 @@ dicts:
 ########################
 pinyin:
   __patch:
-    - algebra_py        # 全拼
-    #- algebra_zrm      # 自然码双拼
+    #- algebra_py        # 全拼
+    - algebra_zrm      # 自然码双拼
     #- algebra_flypy    # 小鹤双拼
     #- algebra_sogou    # 搜狗双拼
     #- algebra_mspy     # 微软双拼
