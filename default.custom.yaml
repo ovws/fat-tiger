@@ -1,0 +1,12 @@
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.17.4
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Thu Nov 13 16:03:11 2025"
+  rime_version: 1.13.1
+patch:
+  schema_list:
+    - {schema: tiger_code}
+    - {schema: tiger_codes}
+    - {schema: tiger_code_52p}
+    - {schema: tiger_code_53p}

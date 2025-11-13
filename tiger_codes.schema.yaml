@@ -1,0 +1,84 @@
+# Rime schema
+# encoding: utf-8
+# CC-BY-4.0
+
+schema:
+  author:
+    - Hertz Hwang <hertz@26hz.com.cn>
+  dependencies:
+    - charset
+    - pinyin
+    - fast_symbol
+    - tiger_spelling_pseudo
+    - radical_flypy
+    - easy_en
+    - japanese
+    - tiger_oni
+    - tiger_phrase
+    - tiger_phrases
+  description: |
+    🐯·词·官方
+  name: "🐯·词·官方"
+  schema_id: tiger_codes
+  version: "2024-11-22"
+
+__patch:
+  - tiger_code.custom:/patch?
+  - engine/filters/@next: simplifier@chinese_english
+
+__include: tiger:/switches_engine_table        # Rime模块
+__include: tiger:/fast_symbol_translator       # 快符
+__include: tiger:/easy_en_translator           # 英文
+__include: tiger:/japanese_translator          # 日文
+__include: tiger:/radical_flypy_translator     # 部件拆字
+__include: tiger:/tiger_codes_translator       # 官方虎词
+__include: tiger:/tiger_oni_translator         # 九重鬼虎
+__include: tiger:/tiger_phrase_translator      # 赫兹虎单整句
+__include: tiger:/tiger_phrases_translator     # 官方虎词整句
+__include: tiger:/reverse_lookup_translator_xh # 小鹤反查
+__include: tiger:/s2t_filter                   # 简繁滤镜
+__include: tiger:/history_filter               # z 键历史
+__include: tiger:/emoji_filter                 # Emoji 滤镜
+__include: tiger:/cn_en_filter                 # 中英滤镜
+__include: tiger:/mars_filter                  # 火星文滤镜
+__include: tiger:/embeded_cands_filter         # 候选嵌入
+__include: tiger:/hertz                        # Hertz定制
+
+speller:
+  auto_clear: max_length
+  auto_select: true
+  max_code_length: 4
+  alphabet: "~;'zyxwvutsrqponmlkjihgfedcba]V@"
+  auto_select_pattern: ^;\w+
+
+translator:
+  dictionary: tiger_codes
+  __include: tiger:/dict_All_false
+
+key_binder:
+  import_preset: default
+  custom_bindings:
+    __append:
+      # 在這裏添加只在本方案中生效的按鍵綁定
+  bindings:
+    __patch:
+      - :/key_binder/custom_bindings?
+      - tiger:/keys/emacs_mode
+      - tiger:/keys/tab
+      - tiger:/keys/page_up_down
+      - tiger:/keys/selector
+      - tiger:/keys/options_toggle
+
+__include: tiger:/rec
+
+punctuator:
+  #import_preset:
+  __include: tiger:/punctuator
+
+tiger_spelling:
+  lua:
+    switch_key: "Control+c"
+    cycle_key: "Shift+Control+C"
+schema_name:
+  spelling: tiger_spelling_pseudo
+  code: tiger_codes
